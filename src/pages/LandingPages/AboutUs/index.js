@@ -1,0 +1,159 @@
+// @mui material components
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+import Card from '@mui/material/Card';
+
+// Material Kit 2 React components
+import MKBox from 'components/MKBox';
+import MKTypography from 'components/MKTypography';
+import MKButton from 'components/MKButton';
+
+// Material Kit 2 React examples
+import DefaultNavbar from 'examples/Navbars/DefaultNavbar';
+import DefaultFooter from 'examples/Footers/DefaultFooter';
+
+// About Us page sections
+import Information from 'pages/LandingPages/AboutUs/sections/Information';
+import Team from 'pages/LandingPages/AboutUs/sections/Team';
+
+// Routes
+import routes from 'routes';
+import footerRoutes from 'footer.routes';
+
+// Images
+import bgImage from 'assets/images/dp.jpg';
+
+import '../../../StylingSheets/Aboutus.css';
+
+function AboutUs() {
+  return (
+    <>
+      <DefaultNavbar
+        routes={routes}
+        action={{
+          type: 'external',
+          route: 'https:/',
+          label: 'free download',
+          color: 'default',
+        }}
+      />
+      <MKBox
+        minHeight="75vh"
+        width="100%"
+        className="top"
+        sx={{
+          backgroundImage: ({
+            functions: { linearGradient, rgba },
+            palette: { gradients },
+          }) =>
+            `${linearGradient(
+              rgba(gradients.dark.main, 0.6),
+              rgba(gradients.dark.state, 0.6)
+            )}, url(${bgImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          display: 'grid',
+          placeItems: 'center',
+        }}
+      >
+        <Container>
+          <Grid
+            container
+            item
+            xs={12}
+            lg={8}
+            justifyContent="center"
+            alignItems="center"
+            flexDirection="column"
+            sx={{ mx: 'auto', textAlign: 'center' }}
+          >
+            <MKTypography
+              variant="h1"
+              className="heading1"
+              color="white"
+              sx={({ breakpoints, typography: { size } }) => ({
+                [breakpoints.down('md')]: {
+                  fontSize: size['3xl'],
+                },
+              })}
+            >
+"Where Creativity Meets Precision: Nimra Abdullah's Design Mastery Unleashed"
+            </MKTypography>
+            <MKTypography
+              variant="body1"
+              className="heading2"
+              color="white"
+              opacity={0.8}
+              mt={1}
+              mb={3}
+            >
+              Unleash your imagination and embark on a creative
+              journey with myselft. I am passionate about
+              crafting extraordinary designs that captivate, inspire,
+              and leave a lasting impression.
+            </MKTypography>
+
+            <MKBox
+              display="flex"
+              justifyContent="center"
+              alignItems="center"
+            >
+              <MKTypography
+                component="a"
+                variant="body1"
+                color="white"
+                href="#"
+                mr={3}
+              >
+                <i className="fab fa-facebook" />
+              </MKTypography>
+              <MKTypography
+                component="a"
+                variant="body1"
+                color="white"
+                href="#"
+                mr={3}
+              >
+                <i className="fab fa-instagram" />
+              </MKTypography>
+              <MKTypography
+                component="a"
+                variant="body1"
+                color="white"
+                href="#"
+                mr={3}
+              >
+                <i className="fab fa-twitter" />
+              </MKTypography>
+              <MKTypography
+                component="a"
+                variant="body1"
+                color="white"
+                href="#"
+              >
+                <i className="fab fa-google-plus" />
+              </MKTypography>
+            </MKBox>
+          </Grid>
+        </Container>
+      </MKBox>
+      <Card
+        sx={{
+          p: 2,
+          mx: { xs: 2, lg: 3 },
+          mt: -8,
+          mb: 4,
+          boxShadow: ({ boxShadows: { xxl } }) => xxl,
+        }}
+      >
+        <Information />
+        <Team />
+      </Card>
+      <MKBox pt={6} px={1} mt={6}>
+        <DefaultFooter content={footerRoutes} />
+      </MKBox>
+    </>
+  );
+}
+
+export default AboutUs;
